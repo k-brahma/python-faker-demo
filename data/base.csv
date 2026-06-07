@@ -1,4 +1,4 @@
-﻿id,customer_id,name,email,phone,tel_no,address
+id,customer_id,name,email,phone,tel_no,address
 1,C0001,鈴木 和也,kobayashirei@example.net,090-9310-3413,090-9310-3413,埼玉県目黒区六番町14丁目22番9号 蟇沼コーポ276
 2,C0002,伊藤 裕太,kyosuke39@example.net,090-8350-3056,090-8350-3056,神奈川県稲城市鳥越26丁目21番15号 湯本塩原クレスト388
 3,C0003,佐藤 淳,dsuzuki@example.org,090-9696-5328,090-9696-5328,佐賀県印旛郡印旛村箪笥町39丁目3番13号

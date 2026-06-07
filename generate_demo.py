@@ -40,7 +40,7 @@ def create_base_csv(
     name_pool = [faker.name() for _ in range(name_pool_size)]
 
     base_path.parent.mkdir(parents=True, exist_ok=True)
-    with base_path.open("w", newline="", encoding="utf-8-sig") as file:
+    with base_path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(
             file,
             fieldnames=[
@@ -84,7 +84,7 @@ def create_output_csv(
     output_name_pool = [faker.name() for _ in range(name_pool_size)]
     required_columns = ["id", "customer_id", "name", "email", "phone", "tel_no", "address"]
 
-    with base_path.open("r", newline="", encoding="utf-8-sig") as in_file:
+    with base_path.open("r", newline="", encoding="utf-8") as in_file:
         reader = csv.DictReader(in_file)
         missing_columns = [col for col in required_columns if col not in (reader.fieldnames or [])]
         if missing_columns:
@@ -95,7 +95,7 @@ def create_output_csv(
         rows = list(reader)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    with output_path.open("w", newline="", encoding="utf-8-sig") as out_file:
+    with output_path.open("w", newline="", encoding="utf-8") as out_file:
         writer = csv.DictWriter(
             out_file,
             fieldnames=["id", "customer_id", "name", "email", "phone", "tel_no", "address"],
