@@ -13,8 +13,10 @@ from pathlib import Path
 from faker import Faker
 
 
-BASE_FILE = Path("base.csv")
-OUTPUT_FILE = Path("output.csv")
+DATA_DIR = Path("data")
+RESULTS_DIR = Path("results")
+BASE_FILE = DATA_DIR / "base.csv"
+OUTPUT_FILE = RESULTS_DIR / "output.csv"
 ROW_COUNT = 100
 NAME_POOL_SIZE = 20
 DEFAULT_LOCALE = "ja_JP"
@@ -37,6 +39,7 @@ def create_base_csv(
     faker = Faker(locale)
     name_pool = [faker.name() for _ in range(name_pool_size)]
 
+    base_path.parent.mkdir(parents=True, exist_ok=True)
     with base_path.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(
             file,
@@ -79,7 +82,7 @@ def create_output_csv(
     """
     faker = Faker(locale)
     output_name_pool = [faker.name() for _ in range(name_pool_size)]
-    required_columns = ["id", "customer_id", "name", "email", "phone", "address"]
+    required_columns = ["id", "customer_id", "name", "email", "phone", "tel_no", "address"]
 
     with base_path.open("r", newline="", encoding="utf-8-sig") as in_file:
         reader = csv.DictReader(in_file)
@@ -91,6 +94,7 @@ def create_output_csv(
             )
         rows = list(reader)
 
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", newline="", encoding="utf-8-sig") as out_file:
         writer = csv.DictWriter(
             out_file,
@@ -145,7 +149,7 @@ def main() -> None:
         print(f"Created: {BASE_FILE}")
     elif not BASE_FILE.exists():
         raise FileNotFoundError(
-            "base.csv was not found. Create it first with --create-base."
+            "data/base.csv was not found. Create it first with --create-base."
         )
 
     create_output_csv(BASE_FILE, OUTPUT_FILE, args.locale, args.name_pool_size)

@@ -21,3 +21,7 @@ Thumbs.db
 debug_*.py
 temp_*.py
 scratch_*.py
+
+# Generated results
+results/*
+!results/.gitkeep
